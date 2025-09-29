@@ -1,0 +1,74 @@
+/* Estilos personalizados para toasts */
+[data-sonner-toaster] {
+  --normal-bg: hsl(var(--popover));
+  --normal-border: hsl(var(--border));
+  --normal-text: hsl(var(--popover-foreground));
+  --error-bg: hsl(var(--destructive));
+  --error-border: hsl(var(--destructive));
+  --error-text: hsl(var(--destructive-foreground));
+  --success-bg: hsl(var(--primary));
+  --success-border: hsl(var(--primary));
+  --success-text: hsl(var(--primary-foreground));
+}
+
+[data-sonner-toast] {
+  cursor: pointer !important;
+  user-select: text !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+[data-sonner-toast]:hover {
+  transform: translateX(-2px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  animation-play-state: paused !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+  border-left: 4px solid hsl(var(--destructive)) !important;
+}
+
+[data-sonner-toast][data-type="success"] {
+  border-left: 4px solid hsl(var(--primary)) !important;
+}
+
+[data-sonner-toast][data-type="warning"] {
+  border-left: 4px solid hsl(var(--warning)) !important;
+}
+
+[data-sonner-toast] [data-title] {
+  font-weight: 600 !important;
+  user-select: text !important;
+}
+
+[data-sonner-toast] [data-description] {
+  user-select: text !important;
+  line-height: 1.4 !important;
+  margin-top: 2px !important;
+}
+
+[data-sonner-toast] [data-button] {
+  transition: all 0.2s ease-in-out !important;
+}
+
+[data-sonner-toast] [data-button]:hover {
+  transform: translateY(-1px) !important;
+}
+
+/* Tooltip para indicar que é clicável */
+[data-sonner-toast]:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: hsl(var(--muted-foreground));
+  opacity: 0.6;
+}
+
+[data-sonner-toast]:hover:before {
+  opacity: 1;
+  background: hsl(var(--primary));
+}
